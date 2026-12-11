@@ -8,14 +8,13 @@
 <body>
     <main>
         <%- include('partials/nav') %>
-        <h1>Welcome to the Home Page</h1>
+        <h1>Welcome to the Home Page, <%= user ? user.username : 'Guest' %>!</h1>
 
         <section>
-            <!-- <h2>Messages</h2> -->
+            <h2>Messages</h2>
             <% if (messages.length > 0) { %>
                 <ul>
                     <% messages.forEach(message => { %>
-                        <%- console.log(message) %>
                         <li><strong><%= message.title %>:</strong> <%= message.message %></li>
                     <% }) %>
                 </ul>
