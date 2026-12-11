@@ -5,3 +5,33 @@ exports.getMessages = async () => {
 
     return rows;
 }
+
+exports.createUser = async (data) => {
+    const { firstname, lastname, username, password } = data;
+
+    console.log('Creating user with data:', data);
+    const { rows } = await pool.query(
+        'INSERT INTO members (firstname, lastname, username, password, is_admin) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+        [firstname, lastname, username, password, false]
+    );
+
+    return rows[0];
+}
+
+exports.getUserByUsername = async (username) => {
+    const { rows } = await pool.query(
+        'SELECT * FROM members WHERE username = $1',
+        [username]
+    );
+
+    return rows[0];
+};
+
+exports.getUserById = async (id) => {
+    const { rows } = await pool.query(
+        'SELECT * FROM members WHERE id = $1',
+        [id]
+    );
+
+    return rows[0];
+};
