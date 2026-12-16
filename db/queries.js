@@ -46,3 +46,12 @@ exports.getUserById = async (id) => {
 
     return rows[0];
 };
+
+exports.changeUserAdminStatus = async (userId, isAdmin) => {
+    const { rows } = await pool.query(
+        'UPDATE members SET is_admin = $1 WHERE id = $2 RETURNING *',
+        [isAdmin, userId]
+    );
+
+    return rows[0];
+}
