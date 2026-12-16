@@ -13,6 +13,15 @@
             <div>
                 <%- console.log('User:', locals.user) %>
                 <% if (locals.user) { %>
+                    <a href="/club">Join the Club</a>
+                    <% if (locals.user.is_admin == false) { %>
+                        <a href="/admin">Become an Admin</a>
+                    <% } else { %>
+                        <p>You are an Admin</p>
+                    <% } %>
+                    <% if (locals.user) { %>
+                        <p><%= locals.user.username %></p>
+                    <% } %>
                     <a href="/logout">Logout</a>
                 <% } else { %>
                     <a href="/login">Login</a>
