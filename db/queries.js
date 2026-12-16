@@ -18,6 +18,17 @@ exports.createUser = async (data) => {
     return rows[0];
 }
 
+exports.createMessage = async (data) => {
+    const { title, message, userId, currentDate } = data;
+
+    const { rows } = await pool.query(
+        'INSERT INTO messages (title, message, user_id, created_at) VALUES ($1, $2, $3, $4) RETURNING *',
+        [title, message, userId, currentDate]
+    );
+
+    return rows[0];
+}
+
 exports.getUserByUsername = async (username) => {
     const { rows } = await pool.query(
         'SELECT * FROM members WHERE username = $1',
