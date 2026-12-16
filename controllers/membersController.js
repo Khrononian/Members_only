@@ -35,6 +35,19 @@ const sanitizeAndValidate = [
         .withMessage('Passwords do not match.')
 ]
 
+const authorizeUser = async (req, res, next, env, file) => {
+    const { passcode } = req.body;
+    const correctPasscode = env || 'secretpasscode';
+
+    if (passcode === correctPasscode) {
+        await db.changeUserAdminStatus(req.user.id, true);
+
+        res.redirect('/');
+    } else {
+        res.status(400).render(file, { user: req.user, errors: [{ msg: 'Invalid passcode.' }] });
+    }
+}
+
 exports.getMessages = async (req, res) => {
     const messages = await db.getMessages();
     
@@ -88,6 +101,7 @@ exports.postSignup = [
 
 exports.postMessage = async (req, res) => {
     const { title, message } = req.body;
+    console.log('User', req.user);
     const userId = req.user.id;
     const currentDate = new Date();
 
@@ -99,4 +113,24 @@ exports.postMessage = async (req, res) => {
         console.error('Error creating message:', err);
         res.status(500).render('index', { errors: [{ msg: 'Error creating message.' }] });
     }
+}
+
+exports.getAdmin = (req, res) => {
+    res.render('admin', { user: req.user });
+}
+
+exports.postAdmin = async (req, res) => {
+    await authorizeUser(req, res, null, process.env.ADMIN_PASSCODE, 'admin');
+}
+
+exports.deleteMessage = (req, res) => {
+
+}
+
+exports.getClub = (req, res) => {
+    res.render('club', { user: req.user });
+}
+
+exports.postClub = async (req, res) => {
+    await authorizeUser(req, res, null, process.env.CLUB_PASSCODE, 'club');
 }
