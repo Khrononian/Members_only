@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+</head>
+<body>
+    <section>
+        <%- include('partials/nav') %>
+        <h1>Admin Panel</h1>
+        <%- console.log('Admin', user, user.username) %>
+        <p>Welcome, <%= user.username %>!</p>
+        <form action="/admin" method="POST">
+            <div>
+                <%- include('partials/errors') %>
+                <label for="adminAction">Enter passcode:</label>
+                <input type="text" id="adminAction" name="adminAction" placeholder="Enter admin passcode..." required>
+            </div>
+            <button type="submit">Become an Admin</button>
+        </form>
+</body>
+</html>
