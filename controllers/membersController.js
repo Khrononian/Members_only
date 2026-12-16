@@ -45,11 +45,20 @@ exports.getLogin = (req, res) => {
     res.render('login');
 };
 
+exports.logout = (req, res) => {
+    req.logout((err) => {
+        if (err) {
+            return next(err);
+        }
+
+        res.redirect('/');
+    })
+}
+
 exports.getSignup = (req, res) => {
     res.render('signup');
 };
     
-
 exports.postSignup = [
     sanitizeAndValidate,
     async (req, res) => {
@@ -76,3 +85,18 @@ exports.postSignup = [
         }
     }
 ]
+
+exports.postMessage = async (req, res) => {
+    const { title, message } = req.body;
+    const userId = req.user.id;
+    const currentDate = new Date();
+
+    try {
+        await db.createMessage({ title, message, userId, currentDate });
+        console.log('Message created successfully.');
+        res.redirect('/');
+    } catch (err) {
+        console.error('Error creating message:', err);
+        res.status(500).render('index', { errors: [{ msg: 'Error creating message.' }] });
+    }
+}
