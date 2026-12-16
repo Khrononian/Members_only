@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <title>Document</title> -->
 </head>
 <body>
     <nav>
@@ -12,8 +11,13 @@
                 <a href="/">Home</a>
             </div>
             <div>
-                <a href="/login">Login</a>
-                <a href="/signup">Sign Up</a>
+                <%- console.log('User:', locals.user) %>
+                <% if (locals.user) { %>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+                <% } %>
             </div>
         </div>
     </nav>
