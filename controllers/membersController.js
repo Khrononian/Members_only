@@ -36,11 +36,15 @@ const sanitizeAndValidate = [
 ]
 
 const authorizeUser = async (req, res, next, env, file) => {
-    const { passcode } = req.body;
+    const { passcode, adminPasscode } = req.body;
     const correctPasscode = env || 'secretpasscode';
 
-    if (passcode === correctPasscode) {
+    if (adminPasscode === correctPasscode && file === 'admin') {
         await db.changeUserAdminStatus(req.user.id, true);
+
+        res.redirect('/');
+    } else if (passcode === correctPasscode && file === 'club') {
+        await db.changeUserClubStatus(req.user.id, true);
 
         res.redirect('/');
     } else {
@@ -123,14 +127,16 @@ exports.postAdmin = async (req, res) => {
     await authorizeUser(req, res, null, process.env.ADMIN_PASSCODE, 'admin');
 }
 
-exports.deleteMessage = (req, res) => {
-
-}
-
 exports.getClub = (req, res) => {
     res.render('club', { user: req.user });
 }
 
 exports.postClub = async (req, res) => {
     await authorizeUser(req, res, null, process.env.CLUB_PASSCODE, 'club');
+}
+
+exports.deleteMessage = async (req, res) => {
+    await db.deleteMessageById(req.params.id);
+
+    res.redirect('/');
 }
