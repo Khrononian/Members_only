@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/nav.css" />
 </head>
 <body>
     <nav>
         <div class="nav-container">
-            <div>
+            <div class="home nav-links">
                 <a href="/">Home</a>
             </div>
             <div>
                 <%- console.log('User:', locals.user) %>
                 <% if (locals.user) { %>
-                    <a href="/club">Join the Club</a>
+                    <% if (locals.user.is_club == false) { %>
+                        <a href="/club">Join the Club</a>
+                    <% } else { %>
+                        <p>You are a Club member</p>
+                    <% } %>
                     <% if (locals.user.is_admin == false) { %>
                         <a href="/admin">Become an Admin</a>
                     <% } else { %>
@@ -24,8 +29,10 @@
                     <% } %>
                     <a href="/logout">Logout</a>
                 <% } else { %>
-                    <a href="/login">Login</a>
-                    <a href="/signup">Sign Up</a>
+                    <div class="nav-links nav-links-right">
+                        <a href="/login">Login</a>
+                        <a href="/signup">Sign Up</a>
+                    </div>
                 <% } %>
             </div>
         </div>

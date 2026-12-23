@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/admin.css" />
     <title>Admin</title>
 </head>
 <body>
@@ -10,12 +12,11 @@
         <%- include('partials/nav') %>
         <h1>Admin Panel</h1>
         <%- console.log('Admin', user, user.username) %>
-        <p>Welcome, <%= user.username %>!</p>
         <form action="/admin" method="POST">
             <div>
                 <%- include('partials/errors') %>
-                <label for="adminAction">Enter passcode:</label>
-                <input type="text" id="adminAction" name="adminAction" placeholder="Enter admin passcode..." required>
+                <label for="adminPasscode">Enter passcode:</label>
+                <input type="password" id="adminPasscode" name="adminPasscode" placeholder="Enter admin passcode..." required>
             </div>
             <button type="submit">Become an Admin</button>
         </form>

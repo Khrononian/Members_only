@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/club.css" />
     <title>Club</title>
 </head>
 <body>
@@ -12,8 +14,8 @@
         <p>Enter the passcode to join the club</p>
         <form action="/club" method="POST">
             <div>
-                <label for='passcode'>Passcode:</label>
-                <input type="password" id="passcode" name="passcode" placeholder="Enter passcode" required>
+                <label for='passcode'>Enter Passcode:</label>
+                <input type="password" id="passcode" name="passcode" placeholder="Enter passcode..." required>
             </div>
             <%- include('partials/errors') %>
             <button type="submit">Join the club</button>

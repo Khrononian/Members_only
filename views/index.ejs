@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css">
+    <link rel="stylesheet" href="/index.css">
     <title>Message Board</title>
 </head>
 <body>
@@ -32,7 +34,20 @@
                 <ul>
                     <% messages.forEach(message => { %>
                         <li><strong><%= message.title %>:</strong> <%= message.message %></li>
-                    <% }) %>
+                        <div>
+                            <% if (user && user.is_club && message.user_id == user.id || user && user.is_admin) { %>
+                                <p><em>Author:</em> <%= user.username %></p>
+                                <p><em>Date:</em> <%= message.created_at.toLocaleString('en-US', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></p>
+                            <% } %>
+                        </div>
+                        <div>
+                            <% if (user && user.is_admin) { %>
+                                <form action="/messages/delete/<%= message.id %>?_method=DELETE" method="POST" style="display:inline;">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            <% } %>
+                        </div>
+                        <% }) %>
                 </ul>
             <% } else { %>
                 <p>No messages yet.</p>
