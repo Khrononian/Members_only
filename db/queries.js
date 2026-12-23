@@ -55,3 +55,21 @@ exports.changeUserAdminStatus = async (userId, isAdmin) => {
 
     return rows[0];
 }
+
+exports.changeUserClubStatus = async (userId, isClubMember) => {
+    const { rows } = await pool.query(
+        'UPDATE members SET is_club = $1 WHERE id = $2 RETURNING *',
+        [isClubMember, userId]
+    );
+
+    return rows[0];
+}
+
+exports.deleteMessageById = async (messageId) => {
+    const { rows } = await pool.query(
+        'DELETE FROM messages WHERE id = $1 RETURNING *',
+        [messageId]
+    );
+
+    return rows[0];
+}
