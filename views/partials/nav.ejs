@@ -15,19 +15,19 @@
                 <%- console.log('User:', locals.user) %>
                 <% if (locals.user) { %>
                     <% if (locals.user.is_club == false) { %>
-                        <a href="/club">Join the Club</a>
+                        <a class="links" href="/club">Join the Club</a>
                     <% } else { %>
-                        <p>You are a Club member</p>
+                        <p class="text">You are a Club member</p>
                     <% } %>
                     <% if (locals.user.is_admin == false) { %>
-                        <a href="/admin">Become an Admin</a>
+                        <a class="links" href="/admin">Become an Admin</a>
                     <% } else { %>
-                        <p>You are an Admin</p>
+                        <p class="text">You are an Admin</p>
                     <% } %>
                     <% if (locals.user) { %>
-                        <p><%= locals.user.username %></p>
+                        <p class="text username"><%= locals.user.username %></p>
                     <% } %>
-                    <a href="/logout">Logout</a>
+                    <a class="nav-link" href="/logout">Logout</a>
                 <% } else { %>
                     <div class="nav-links nav-links-right">
                         <a href="/login">Login</a>
