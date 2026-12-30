@@ -15,7 +15,7 @@ header {
     display: flex;
     flex-direction: column;
     margin-bottom: 1rem;
-    background: grey;
+    background: #4C5B61;
     padding: 1.1rem;
     border-radius: 5px;
 }
@@ -28,16 +28,16 @@ header {
 }
 .content {
     text-align: left;
-    color: bisque;
+    color: white;
 }
 
 form.message-form {
     margin: 2rem auto;
     width: 400px;
-    background: #eee;
+    background: #949B96;
     text-align: center;
     padding: 1rem;
-    border-radius: 5px;
+    border-radius: 2px;
 }
 .message-form div {
     display: flex;
@@ -59,4 +59,32 @@ form.message-form {
 .message-form button {
     padding: .5rem;
     width: 100%;
+    cursor: pointer;
+    background: #2C423F;
+    color: white;
+    border: none;
+}
+
+.meta {
+    font-size: 1rem;
+    margin-top: .5rem;
+    text-align: right;
+    color: white;
+}
+.date {
+    font-style: italic;
+}
+
+.action {
+    margin-top: .5rem;
+    text-align: right;
+    color: white;
+}
+.action button {
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: .5em;
+    border-radius: 3px;
 }

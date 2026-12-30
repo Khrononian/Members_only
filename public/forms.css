@@ -8,6 +8,7 @@ form {
     width: 400px;
     margin: 0 auto;
     border-radius: 5px;
+    background: #949B96;
 }
 form div {
     display: flex;
@@ -24,8 +25,22 @@ form button {
     padding: 0.5rem;
     width: 100%;
     cursor: pointer;
+    background: #2C423F;
+    color: white;
+    border: none;
 }
 
 p {
     margin-top: 1rem;
+}
+
+.errors {
+    color: #eaeaea;
+    min-height: fit-content;
+    background: transparent;
+    margin-bottom: .5rem;
+    font-weight: bold;
+}
+.errors ul {
+    list-style: none;
 }

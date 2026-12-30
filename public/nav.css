@@ -2,7 +2,7 @@ nav div {
     display: flex;
     justify-content: space-between;
     padding: .4em;
-    background-color: lightblue;
+    background-color: rgb(76, 91, 97);
 }
 
 .nav-links a {
@@ -10,6 +10,7 @@ nav div {
     text-decoration: none;
     color: inherit;
     font-size: 1.1rem;
+    color: white
 }
 .nav-links a:hover {
     text-decoration: underline;
@@ -17,11 +18,13 @@ nav div {
 
 .nav-links-right a {
     margin-left: 1em;
+    color: white;
 }
 
 .nav-link {
     text-decoration: none;
     color: inherit;
+    color: white;
 }
 
 .nav-link:hover {
@@ -30,6 +33,7 @@ nav div {
 
 .links, .text {
     margin-right: 1em;
+    color: white;
 }
 
 .username {

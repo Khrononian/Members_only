@@ -6,4 +6,6 @@
 
 main, section {
     text-align: center;
+    background: #C5C5C5;
+    min-height: 100vh;
 }
