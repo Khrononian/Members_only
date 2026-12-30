@@ -18,11 +18,11 @@
             <% if (user) { %>
             <form class="message-form" action="/messages" method="POST">
                 <div>
-                    <label for="title">Title:</label>
+                    <label for="title">Title</label>
                     <input type="text" id="title" name="title" placeholder="Message Title" required>
                 </div>
                 <div>
-                    <label for="message">Message:</label>
+                    <label for="message">Message</label>
                     <textarea id="message" name="message" placeholder="Your message here..." required></textarea>
                 </div>
                 <button type="submit">Post Message</button>
@@ -36,18 +36,18 @@
                     <% messages.forEach(message => { %>
                         <div class="message">
                             <div class="title">
-                                <li ><strong><%= message.title %></strong></li>
+                                <li ><strong><%= message.title %></strong> <span></span></li>
                             </div>
                             <div class="content">
                                 <p><%= message.message %></p>
                             </div>
-                            <div>
+                            <div class="meta">
                                 <% if (user && user.is_club && message.user_id == user.id || user && user.is_admin) { %>
                                     <p><em>Author:</em> <%= user.username %></p>
-                                    <p><em>Date:</em> <%= message.created_at.toLocaleString('en-US', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></p>
+                                    <p class="date"><%= message.created_at.toLocaleString('en-US', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></p>
                                 <% } %>
                             </div>
-                            <div>
+                            <div class="action">
                                 <% if (user && user.is_admin) { %>
                                     <form action="/messages/delete/<%= message.id %>?_method=DELETE" method="POST" style="display:inline;">
                                         <button type="submit">Delete</button>
