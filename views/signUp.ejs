@@ -11,7 +11,7 @@
     <section>
         <%- include('partials/nav') %>
         <h1>Create an Account</h1>
-        <form action="/signup" method="POST">
+        <form class='signup' action="/signup" method="POST">
             <div>
                 <label for="firstname">First Name:</label>
                 <input value="<% if (locals.data && locals.data.firstname) { %><%= locals.data.firstname %><% } %>" type="text" id="firstname" name="firstname" placeholder="First Name" required>

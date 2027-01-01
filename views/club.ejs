@@ -4,17 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/club.css" />
+    <link rel="stylesheet" href="/forms.css" />
     <title>Club</title>
 </head>
 <body>
     <section>
         <%- include('partials/nav') %>
         <h1>Join the Club</h1>
-        <p>Enter the passcode to join the club</p>
-        <form action="/club" method="POST">
+        <form class='club' action="/club" method="POST">
             <div>
-                <label for='passcode'>Enter Passcode:</label>
+                <label for='passcode'>Enter Passcode</label>
                 <input type="password" id="passcode" name="passcode" placeholder="Enter passcode..." required>
             </div>
             <%- include('partials/errors') %>
