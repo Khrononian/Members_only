@@ -31,9 +31,9 @@ header {
     color: white;
 }
 
-form.message-form {
+.message-form {
     margin: 2rem auto;
-    width: 400px;
+    width: 500px;
     background: #949B96;
     text-align: center;
     padding: 1rem;

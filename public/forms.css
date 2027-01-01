@@ -35,7 +35,8 @@ p {
 }
 
 .errors {
-    color: #eaeaea;
+    /* color: #eaeaea; */
+    color: #2f2d2d;
     min-height: fit-content;
     background: transparent;
     margin-bottom: .5rem;

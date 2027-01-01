@@ -9,3 +9,21 @@ main, section {
     background: #C5C5C5;
     min-height: 100vh;
 }
+
+@media screen and (min-width: 320px) {
+    .nav-links a:link, a.links, a.nav-link, p.text {
+        /* color: red; */
+        font-size: clamp(14px, 2vw, 1rem);
+        display: flex;
+        align-items: center;
+    }
+
+    form.message-form, form.login, form.signup, form.club, form.admin {
+        width: clamp(300px, 40%, 400px);
+    }
+
+    ul.messages-container {
+        width: clamp(300px, 40%, 400px);
+        margin: 0 auto;
+    }
+}
