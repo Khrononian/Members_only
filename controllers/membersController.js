@@ -37,7 +37,7 @@ const sanitizeAndValidate = [
 
 const authorizeUser = async (req, res, next, env, file) => {
     const { passcode, adminPasscode } = req.body;
-    const correctPasscode = env || 'secretpasscode';
+    const correctPasscode = env;
 
     if (adminPasscode === correctPasscode && file === 'admin') {
         await db.changeUserAdminStatus(req.user.id, true);
@@ -48,7 +48,7 @@ const authorizeUser = async (req, res, next, env, file) => {
 
         res.redirect('/');
     } else {
-        res.status(400).render(file, { user: req.user, errors: [{ msg: 'Invalid passcode.' }] });
+        res.status(400).render(file, { user: req.user, errors: [{ msg: 'Invalid passcode' }] });
     }
 }
 
@@ -98,7 +98,11 @@ exports.postSignup = [
             res.redirect('/login');
         } catch (err) {
             console.error('Error creating user:', err);
-            res.status(500).render('signup', { errors: [{ msg: 'Error creating user.' }] });
+            res.status(500).render('signup', { data: data, errors: [{ msg: err.detail.replace(/^Key \((.+)\)=\((.+)\) /, (_, field, value) => {
+                const capField = field.charAt(0).toUpperCase() + field.slice(1);
+                
+                return `${capField} "${value}" `;
+            }) }] });
         }
     }
 ]
